@@ -1,0 +1,1437 @@
+Certipy v5.0.4 - by Oliver Lyak (ly4k)
+
+[*] Finding certificate templates
+[*] Found 33 certificate templates
+[*] Finding certificate authorities
+[*] Found 1 certificate authority
+[*] Found 11 enabled certificate templates
+[*] Finding issuance policies
+[*] Found 13 issuance policies
+[*] Found 0 OIDs linked to templates
+[*] Retrieving CA configuration for 'corp-DC01-CA' via RRP
+[*] Successfully retrieved CA configuration for 'corp-DC01-CA'
+[*] Checking web enrollment for CA 'corp-DC01-CA' @ 'DC01.corp.example.test'
+[!] Error checking web enrollment: [Errno 111] Connection refused
+[!] Use -debug to print a stacktrace
+[!] Error checking web enrollment: [Errno 111] Connection refused
+[!] Use -debug to print a stacktrace
+[*] Enumeration output:
+Certificate Authorities
+  0
+    CA Name                             : corp-DC01-CA
+    DNS Name                            : DC01.corp.example.test
+    Certificate Subject                 : CN=corp-DC01-CA, DC=corp, DC=com
+    Certificate Serial Number             : 00000000000000000000000000000000
+    Certificate Validity Start          : 2026-03-09 16:16:08+00:00
+    Certificate Validity End            : 2031-03-09 16:26:08+00:00
+    Web Enrollment
+      HTTP
+        Enabled                         : False
+      HTTPS
+        Enabled                         : False
+    User Specified SAN                  : Disabled
+    Request Disposition                 : Issue
+    Enforce Encryption for Requests     : Enabled
+    Active Policy                       : CertificateAuthority_MicrosoftDefault.Policy
+    Permissions
+      Owner                             : CORP.EXAMPLE.TEST\Administrators
+      Access Rights
+        ManageCa                        : CORP.EXAMPLE.TEST\Administrators
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        ManageCertificates              : CORP.EXAMPLE.TEST\Administrators
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Enroll                          : CORP.EXAMPLE.TEST\Authenticated Users
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Authenticated Users
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Administrators
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [!] Vulnerabilities
+      ESC7                              : User has dangerous permissions.
+Certificate Templates
+  0
+    Template Name                       : KerberosAuthentication
+    Display Name                        : Kerberos 身份验证
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDomainDns
+                                          SubjectAltRequireDns
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+                                          Server Authentication
+                                          Smart Card Logon
+                                          KDC Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Enterprise Read-only Domain Controllers
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+        Write Property AutoEnroll       : CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  1
+    Template Name                       : OCSPResponseSigning
+    Display Name                        : OCSP 响应签名
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+                                          SubjectRequireDnsAsCn
+    Enrollment Flag                     : AddOcspNocheck
+                                          Norevocationinfoinissuedcerts
+    Extended Key Usage                  : OCSP Signing
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    RA Application Policies             : msPKI-Asymmetric-Algorithm`PZPWSTR`RSA`msPKI-Hash-Algorithm`PZPWSTR`SHA1`msPKI-Key-Security-Descriptor`PZPWSTR`D:P(A;;FA;;;BA)(A;;FA;;;SY)(A;;GR;;;S-1-5-80-3804348527-3718992918-2141599610-3686422417-2726379419)`msPKI-Key-Usage`DWORD`2`
+    Authorized Signatures Required      : 0
+    Schema Version                      : 3
+    Validity Period                     : 2 weeks
+    Renewal Period                      : 2 days
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  2
+    Template Name                       : RASAndIASServer
+    Display Name                        : RAS 和 IAS 服务器
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+                                          SubjectRequireCommonName
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+                                          Server Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\RAS and IAS Servers
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\RAS and IAS Servers
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  3
+    Template Name                       : Workstation
+    Display Name                        : 工作站身份验证
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  4
+    Template Name                       : DirectoryEmailReplication
+    Display Name                        : 目录电子邮件复制
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDirectoryGuid
+                                          SubjectAltRequireDns
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+                                          AutoEnrollment
+    Extended Key Usage                  : Directory Service Email Replication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Enterprise Read-only Domain Controllers
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+        Write Property AutoEnroll       : CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  5
+    Template Name                       : DomainControllerAuthentication
+    Display Name                        : 域控制器身份验证
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+                                          Server Authentication
+                                          Smart Card Logon
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Enterprise Read-only Domain Controllers
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+        Write Property AutoEnroll       : CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  6
+    Template Name                       : KeyRecoveryAgent
+    Display Name                        : 密钥恢复代理
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PendAllRequests
+                                          PublishToKraContainer
+                                          AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Key Recovery Agent
+    Requires Manager Approval           : True
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  7
+    Template Name                       : CAExchange
+    Display Name                        : 证书颁发机构交换
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+    Extended Key Usage                  : Private Key Archival
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 2
+    Validity Period                     : 1 week
+    Renewal Period                      : 1 day
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  8
+    Template Name                       : CrossCA
+    Display Name                        : 交叉证书颁发机构
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : True
+    Any Purpose                         : True
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : PublishToDs
+    Private Key Flag                    : ExportableKey
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    RA Application Policies             : Qualified Subordination
+    Authorized Signatures Required      : 1
+    Schema Version                      : 2
+    Validity Period                     : 5 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  9
+    Template Name                       : ExchangeUserSignature
+    Display Name                        : 仅 Exchange 签名
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : Secure Email
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  10
+    Template Name                       : ExchangeUser
+    Display Name                        : Exchange 用户
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Secure Email
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  11
+    Template Name                       : CEPEncryption
+    Display Name                        : CEP 加密
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : True
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : Certificate Request Agent
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  12
+    Template Name                       : OfflineRouter
+    Display Name                        : 路由器(脱机申请)
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:09+00:00
+    Template Last Modified              : 2026-03-09T16:26:09+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  13
+    Template Name                       : IPSECIntermediateOffline
+    Display Name                        : IPSec (脱机申请)
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : IP security IKE intermediate
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  14
+    Template Name                       : IPSECIntermediateOnline
+    Display Name                        : IPSec
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+                                          SubjectRequireDnsAsCn
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : IP security IKE intermediate
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  15
+    Template Name                       : SubCA
+    Display Name                        : 从属证书颁发机构
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : True
+    Any Purpose                         : True
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Private Key Flag                    : ExportableKey
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 5 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC1                              : Enrollee supplies subject and template allows client authentication.
+      ESC2                              : Template can be used for any purpose.
+      ESC3                              : Template has Certificate Request Agent EKU set.
+      ESC15                             : Enrollee supplies subject and schema version is 1.
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC15                             : Only applicable if the environment has not been patched. See CVE-2024-49019 or the wiki for more details.
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+  16
+    Template Name                       : CA
+    Display Name                        : 根证书颁发机构
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : True
+    Any Purpose                         : True
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Private Key Flag                    : ExportableKey
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 5 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  17
+    Template Name                       : WebServer
+    Display Name                        : Web 服务器
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : Server Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC15                             : Enrollee supplies subject and schema version is 1.
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC15                             : Only applicable if the environment has not been patched. See CVE-2024-49019 or the wiki for more details.
+  18
+    Template Name                       : DomainController
+    Display Name                        : 域控制器
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDirectoryGuid
+                                          SubjectAltRequireDns
+                                          SubjectRequireDnsAsCn
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+                                          AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+                                          Server Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Enterprise Read-only Domain Controllers
+                                          CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Controllers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Domain Controllers
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+  19
+    Template Name                       : Machine
+    Display Name                        : 计算机
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+                                          SubjectRequireDnsAsCn
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+                                          Server Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Domain Computers
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+  20
+    Template Name                       : MachineEnrollmentAgent
+    Display Name                        : 注册代理(计算机)
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : True
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireDns
+                                          SubjectRequireDnsAsCn
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Certificate Request Agent
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  21
+    Template Name                       : EnrollmentAgentOffline
+    Display Name                        : Exchange 注册代理(脱机申请)
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : True
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : True
+    Certificate Name Flag               : EnrolleeSuppliesSubject
+    Extended Key Usage                  : Certificate Request Agent
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  22
+    Template Name                       : EnrollmentAgent
+    Display Name                        : 注册代理
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : True
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Certificate Request Agent
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 2 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  23
+    Template Name                       : CTLSigning
+    Display Name                        : 信任列表签名
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Microsoft Trust List Signing
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  24
+    Template Name                       : CodeSigning
+    Display Name                        : 代码签名
+    Enabled                             : False
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Code Signing
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  25
+    Template Name                       : EFSRecovery
+    Display Name                        : EFS 恢复代理
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : File Recovery
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 5 years
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  26
+    Template Name                       : Administrator
+    Display Name                        : 管理员
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectAltRequireEmail
+                                          SubjectRequireEmail
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+                                          AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Microsoft Trust List Signing
+                                          Encrypting File System
+                                          Secure Email
+                                          Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+  27
+    Template Name                       : EFS
+    Display Name                        : 基本 EFS
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : False
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+                                          AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Encrypting File System
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  28
+    Template Name                       : SmartcardLogon
+    Display Name                        : 智能卡登录
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Extended Key Usage                  : Client Authentication
+                                          Smart Card Logon
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  29
+    Template Name                       : ClientAuth
+    Display Name                        : 通过身份验证的会话
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  30
+    Template Name                       : SmartcardUser
+    Display Name                        : 智能卡用户
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectAltRequireEmail
+                                          SubjectRequireEmail
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+    Extended Key Usage                  : Secure Email
+                                          Client Authentication
+                                          Smart Card Logon
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  31
+    Template Name                       : UserSignature
+    Display Name                        : 仅用户签名
+    Enabled                             : False
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectAltRequireEmail
+                                          SubjectRequireEmail
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : AutoEnrollment
+    Extended Key Usage                  : Secure Email
+                                          Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+  32
+    Template Name                       : User
+    Display Name                        : 用户
+    Certificate Authorities             : corp-DC01-CA
+    Enabled                             : True
+    Client Authentication               : True
+    Enrollment Agent                    : False
+    Any Purpose                         : False
+    Enrollee Supplies Subject           : False
+    Certificate Name Flag               : SubjectAltRequireUpn
+                                          SubjectAltRequireEmail
+                                          SubjectRequireEmail
+                                          SubjectRequireDirectoryPath
+    Enrollment Flag                     : IncludeSymmetricAlgorithms
+                                          PublishToDs
+                                          AutoEnrollment
+    Private Key Flag                    : ExportableKey
+    Extended Key Usage                  : Encrypting File System
+                                          Secure Email
+                                          Client Authentication
+    Requires Manager Approval           : False
+    Requires Key Archival               : False
+    Authorized Signatures Required      : 0
+    Schema Version                      : 1
+    Validity Period                     : 1 year
+    Renewal Period                      : 6 weeks
+    Minimum RSA Key Length              : 2048
+    Template Created                    : 2026-03-09T16:26:08+00:00
+    Template Last Modified              : 2026-03-09T16:26:08+00:00
+    Permissions
+      Enrollment Permissions
+        Enrollment Rights               : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+      Object Control Permissions
+        Owner                           : CORP.EXAMPLE.TEST\Enterprise Admins
+        Full Control Principals         : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Owner Principals          : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Dacl Principals           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+        Write Property Enroll           : CORP.EXAMPLE.TEST\Domain Admins
+                                          CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+    [+] User Enrollable Principals      : CORP.EXAMPLE.TEST\Domain Users
+                                          CORP.EXAMPLE.TEST\Enterprise Admins
+                                          CORP.EXAMPLE.TEST\Domain Admins
+    [+] User ACL Principals             : CORP.EXAMPLE.TEST\Enterprise Admins
+    [!] Vulnerabilities
+      ESC4                              : Template is owned by user.
+    [*] Remarks
+      ESC2 Target Template              : Template can be targeted as part of ESC2 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.
+      ESC3 Target Template              : Template can be targeted as part of ESC3 exploitation. This is not a vulnerability by itself. See the wiki for more details. Template has schema version 1.

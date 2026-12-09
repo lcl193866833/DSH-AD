@@ -1,0 +1,1986 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "mode": "live",
+    "collectedAt": "2026-12-07T17:25:04.837204+08:00",
+    "collector": "kali-dsh 192.168.157.144 (ldap3 2.9.1)",
+    "bindAccount": "administrator@corp.example.test",
+    "credentialsUsed": true,
+    "passwordIncluded": false,
+    "target": {
+      "dc": "192.0.2.10",
+      "baseDn": "DC=corp,DC=com"
+    },
+    "transport": "LDAPS 636 (SIMPLE bind, LDAP signing enforced on 389)",
+    "completeness": {
+      "directoryObjects": "complete",
+      "acl": "not exported",
+      "gpoSettings": "container level only (no GPO report parsing)",
+      "sessions": "not collected"
+    },
+    "sanitized": true,
+    "description": "脱敏样例：域名、IP、SID、账号与 CA 名称均已替换，仅用于演示与测试。"
+  },
+  "rootDse": {
+    "domainFunctionality": "7",
+    "forestFunctionality": "7",
+    "domainControllerFunctionality": "7",
+    "rootDomainNamingContext": "DC=corp,DC=com",
+    "defaultNamingContext": "DC=corp,DC=com",
+    "configurationNamingContext": "CN=Configuration,DC=corp,DC=com",
+    "schemaNamingContext": "CN=Schema,CN=Configuration,DC=corp,DC=com",
+    "ldapServiceName": "corp.example.test:dc01$@CORP.EXAMPLE.TEST"
+  },
+  "domain": {
+    "name": "corp",
+    "dn": "DC=corp,DC=com",
+    "sid": "S-1-5-21-1111111111-2222222222-3333333333",
+    "machineAccountQuota": 10,
+    "whenCreated": "2026-03-09 15:41:00+00:00",
+    "whenChanged": "2026-12-07 07:57:42+00:00",
+    "gPLink": "[LDAP://CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=corp,DC=com;0]",
+    "passwordPolicy": {
+      "pwdProperties": 1,
+      "minPwdLength": 7,
+      "pwdHistoryLength": 24,
+      "lockoutThreshold": 0,
+      "maxPwdAgeFiletime": "42 days, 0:00:00",
+      "minPwdAgeFiletime": "1 day, 0:00:00",
+      "lockoutDurationFiletime": "0:10:00"
+    }
+  },
+  "users": [
+    {
+      "dn": "CN=Administrator,CN=Users,DC=corp,DC=com",
+      "sam": "Administrator",
+      "cn": "Administrator",
+      "displayName": null,
+      "description": "管理计算机(域)的内置帐户",
+      "upn": null,
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-500",
+      "userAccountControl": 66048,
+      "flags": [
+        "NORMAL_ACCOUNT",
+        "DONT_EXPIRE_PASSWORD"
+      ],
+      "adminCount": 1,
+      "enabled": true,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 5,
+      "logonCount": 28,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "primaryGroupID": 513,
+      "memberOf": [
+        "CN=Group Policy Creator Owners,CN=Users,DC=corp,DC=com",
+        "CN=Domain Admins,CN=Users,DC=corp,DC=com",
+        "CN=Enterprise Admins,CN=Users,DC=corp,DC=com",
+        "CN=Schema Admins,CN=Users,DC=corp,DC=com",
+        "CN=Administrators,CN=Builtin,DC=corp,DC=com"
+      ],
+      "servicePrincipalNames": [],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    },
+    {
+      "dn": "CN=Guest,CN=Users,DC=corp,DC=com",
+      "sam": "Guest",
+      "cn": "Guest",
+      "displayName": null,
+      "description": "供来宾访问计算机或访问域的内置帐户",
+      "upn": null,
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-501",
+      "userAccountControl": 66082,
+      "flags": [
+        "ACCOUNTDISABLE",
+        "PASSWD_NOTREQD",
+        "NORMAL_ACCOUNT",
+        "DONT_EXPIRE_PASSWORD"
+      ],
+      "adminCount": null,
+      "enabled": false,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 0,
+      "logonCount": 0,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "primaryGroupID": 514,
+      "memberOf": [
+        "CN=Guests,CN=Builtin,DC=corp,DC=com"
+      ],
+      "servicePrincipalNames": [],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    },
+    {
+      "dn": "CN=svc-backup,CN=Users,DC=corp,DC=com",
+      "sam": "svc-backup",
+      "cn": "svc-backup",
+      "displayName": null,
+      "description": null,
+      "upn": null,
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1000",
+      "userAccountControl": 544,
+      "flags": [
+        "PASSWD_NOTREQD",
+        "NORMAL_ACCOUNT"
+      ],
+      "adminCount": 1,
+      "enabled": true,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 0,
+      "logonCount": 3,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "primaryGroupID": 513,
+      "memberOf": [
+        "CN=Users,CN=Builtin,DC=corp,DC=com",
+        "CN=Administrators,CN=Builtin,DC=corp,DC=com"
+      ],
+      "servicePrincipalNames": [],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    },
+    {
+      "dn": "CN=krbtgt,CN=Users,DC=corp,DC=com",
+      "sam": "krbtgt",
+      "cn": "krbtgt",
+      "displayName": null,
+      "description": "密钥发行中心服务帐户",
+      "upn": null,
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-502",
+      "userAccountControl": 514,
+      "flags": [
+        "ACCOUNTDISABLE",
+        "NORMAL_ACCOUNT"
+      ],
+      "adminCount": 1,
+      "enabled": false,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 0,
+      "logonCount": 0,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "primaryGroupID": 513,
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "servicePrincipalNames": [
+        "kadmin/changepw"
+      ],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    },
+    {
+      "dn": "CN=alice,CN=Users,DC=corp,DC=com",
+      "sam": "alice",
+      "cn": "alice",
+      "displayName": "alice",
+      "description": null,
+      "upn": "alice@corp.example.test",
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1104",
+      "userAccountControl": 66048,
+      "flags": [
+        "NORMAL_ACCOUNT",
+        "DONT_EXPIRE_PASSWORD"
+      ],
+      "adminCount": null,
+      "enabled": true,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 0,
+      "logonCount": 18,
+      "whenCreated": "2026-03-09 16:35:17+00:00",
+      "primaryGroupID": 513,
+      "memberOf": [],
+      "servicePrincipalNames": [],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    },
+    {
+      "dn": "CN=testuser,CN=Users,DC=corp,DC=com",
+      "sam": "testuser",
+      "cn": "testuser",
+      "displayName": "testuser",
+      "description": null,
+      "upn": "testuser@corp.example.test",
+      "mail": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1108",
+      "userAccountControl": 66048,
+      "flags": [
+        "NORMAL_ACCOUNT",
+        "DONT_EXPIRE_PASSWORD"
+      ],
+      "adminCount": null,
+      "enabled": true,
+      "pwdLastSet": null,
+      "lastLogonTimestamp": null,
+      "accountExpires": null,
+      "badPwdCount": 0,
+      "logonCount": 0,
+      "whenCreated": "2026-06-29 07:24:44+00:00",
+      "primaryGroupID": 513,
+      "memberOf": [],
+      "servicePrincipalNames": [],
+      "allowedToDelegateTo": [],
+      "rbcd": false,
+      "sidHistory": []
+    }
+  ],
+  "groups": [
+    {
+      "dn": "CN=Administrators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Administrators",
+      "cn": "Administrators",
+      "description": "管理员对计算机/域有不受限制的完全访问权",
+      "sid": "S-1-5-32-544",
+      "rid": 544,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 4,
+      "members": [
+        "CN=Domain Admins,CN=Users,DC=corp,DC=com",
+        "CN=Enterprise Admins,CN=Users,DC=corp,DC=com",
+        "CN=svc-backup,CN=Users,DC=corp,DC=com",
+        "CN=Administrator,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": "Administrators"
+    },
+    {
+      "dn": "CN=Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Users",
+      "cn": "Users",
+      "description": "防止用户进行有意或无意的系统范围的更改，但是可以运行大部分应用程序",
+      "sid": "S-1-5-32-545",
+      "rid": 545,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 4,
+      "members": [
+        "CN=Domain Users,CN=Users,DC=corp,DC=com",
+        "CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=corp,DC=com",
+        "CN=S-1-5-4,CN=ForeignSecurityPrincipals,DC=corp,DC=com",
+        "CN=svc-backup,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Guests,CN=Builtin,DC=corp,DC=com",
+      "sam": "Guests",
+      "cn": "Guests",
+      "description": "按默认值，来宾跟用户组的成员有同等访问权，但来宾帐户的限制更多",
+      "sid": "S-1-5-32-546",
+      "rid": 546,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 2,
+      "members": [
+        "CN=Domain Guests,CN=Users,DC=corp,DC=com",
+        "CN=Guest,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Print Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Print Operators",
+      "cn": "Print Operators",
+      "description": "成员可以管理在域控制器上安装的打印机",
+      "sid": "S-1-5-32-550",
+      "rid": 550,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Print Operators"
+    },
+    {
+      "dn": "CN=Backup Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Backup Operators",
+      "cn": "Backup Operators",
+      "description": "备份操作员为了备份或还原文件可以替代安全限制",
+      "sid": "S-1-5-32-551",
+      "rid": 551,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Backup Operators"
+    },
+    {
+      "dn": "CN=Replicator,CN=Builtin,DC=corp,DC=com",
+      "sam": "Replicator",
+      "cn": "Replicator",
+      "description": "支持域中的文件复制",
+      "sid": "S-1-5-32-552",
+      "rid": 552,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Replicator"
+    },
+    {
+      "dn": "CN=Remote Desktop Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Remote Desktop Users",
+      "cn": "Remote Desktop Users",
+      "description": "此组中的成员被授予远程登录的权限",
+      "sid": "S-1-5-32-555",
+      "rid": 555,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Network Configuration Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Network Configuration Operators",
+      "cn": "Network Configuration Operators",
+      "description": "此组中的成员有部分管理权限来管理网络功能的配置",
+      "sid": "S-1-5-32-556",
+      "rid": 556,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Performance Monitor Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Performance Monitor Users",
+      "cn": "Performance Monitor Users",
+      "description": "此组的成员可以从本地和远程访问性能计数器数据",
+      "sid": "S-1-5-32-558",
+      "rid": 558,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Performance Log Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Performance Log Users",
+      "cn": "Performance Log Users",
+      "description": "该组中的成员可以计划进行性能计数器日志记录、启用跟踪记录提供程序，以及在本地或通过远程访问此计算机来收集事件跟踪记录",
+      "sid": "S-1-5-32-559",
+      "rid": 559,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Distributed COM Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Distributed COM Users",
+      "cn": "Distributed COM Users",
+      "description": "成员允许启动、激活和使用此计算机上的分布式 COM 对象。",
+      "sid": "S-1-5-32-562",
+      "rid": 562,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=IIS_IUSRS,CN=Builtin,DC=corp,DC=com",
+      "sam": "IIS_IUSRS",
+      "cn": "IIS_IUSRS",
+      "description": "Internet 信息服务使用的内置组。",
+      "sid": "S-1-5-32-568",
+      "rid": 568,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=S-1-5-17,CN=ForeignSecurityPrincipals,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Cryptographic Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Cryptographic Operators",
+      "cn": "Cryptographic Operators",
+      "description": "授权成员执行加密操作。",
+      "sid": "S-1-5-32-569",
+      "rid": 569,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Event Log Readers,CN=Builtin,DC=corp,DC=com",
+      "sam": "Event Log Readers",
+      "cn": "Event Log Readers",
+      "description": "此组的成员可以从本地计算机中读取事件日志",
+      "sid": "S-1-5-32-573",
+      "rid": 573,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Certificate Service DCOM Access,CN=Builtin,DC=corp,DC=com",
+      "sam": "Certificate Service DCOM Access",
+      "cn": "Certificate Service DCOM Access",
+      "description": "允许该组的成员连接到企业中的证书颁发机构",
+      "sid": "S-1-5-32-574",
+      "rid": 574,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=RDS Remote Access Servers,CN=Builtin,DC=corp,DC=com",
+      "sam": "RDS Remote Access Servers",
+      "cn": "RDS Remote Access Servers",
+      "description": "此组中的服务器使 RemoteApp 程序和个人虚拟桌面用户能够访问这些资源。在面向 Internet 的部署中，这些服务器通常部署在边缘网络中。需要将此组填充到运行 RD 连接代理的服务器上。在部署中使用的 RD 网关服务器和 RD Web 访问服务器需要位于此组中。",
+      "sid": "S-1-5-32-575",
+      "rid": 575,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=RDS Endpoint Servers,CN=Builtin,DC=corp,DC=com",
+      "sam": "RDS Endpoint Servers",
+      "cn": "RDS Endpoint Servers",
+      "description": "此组中的服务器运行虚拟机和主机会话，用户 RemoteApp 程序和个人虚拟桌面将在这些虚拟机和会话中运行。需要将此组填充到运行 RD 连接代理的服务器上。在部署中使用的 RD 会话主机服务器和 RD 虚拟化主机服务器需要位于此组中。",
+      "sid": "S-1-5-32-576",
+      "rid": 576,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=RDS Management Servers,CN=Builtin,DC=corp,DC=com",
+      "sam": "RDS Management Servers",
+      "cn": "RDS Management Servers",
+      "description": "此组中的服务器可以在运行远程桌面服务的服务器上执行例程管理操作。需要将此组填充到远程桌面服务部署中的所有服务器上。必须将运行 RDS 中心管理服务的服务器包括到此组中。",
+      "sid": "S-1-5-32-577",
+      "rid": 577,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Hyper-V Administrators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Hyper-V Administrators",
+      "cn": "Hyper-V Administrators",
+      "description": "此组的成员拥有对 Hyper-V 所有功能的完全且不受限制的访问权限。",
+      "sid": "S-1-5-32-578",
+      "rid": 578,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Access Control Assistance Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Access Control Assistance Operators",
+      "cn": "Access Control Assistance Operators",
+      "description": "此组的成员可以远程查询此计算机上资源的授权属性和权限。",
+      "sid": "S-1-5-32-579",
+      "rid": 579,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Remote Management Users,CN=Builtin,DC=corp,DC=com",
+      "sam": "Remote Management Users",
+      "cn": "Remote Management Users",
+      "description": "此组的成员可以通过管理协议(例如，通过 Windows 远程管理服务实现的 WS-Management)访问 WMI 资源。这仅适用于授予用户访问权限的 WMI 命名空间。",
+      "sid": "S-1-5-32-580",
+      "rid": 580,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Storage Replica Administrators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Storage Replica Administrators",
+      "cn": "Storage Replica Administrators",
+      "description": "此组的成员具有存储副本所有功能的不受限的完全访问权限。",
+      "sid": "S-1-5-32-582",
+      "rid": 582,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:05+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Domain Computers,CN=Users,DC=corp,DC=com",
+      "sam": "Domain Computers",
+      "cn": "Domain Computers",
+      "description": "加入到域中的所有工作站和服务器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-515",
+      "rid": 515,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Domain Controllers,CN=Users,DC=corp,DC=com",
+      "sam": "Domain Controllers",
+      "cn": "Domain Controllers",
+      "description": "域中所有域控制器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-516",
+      "rid": 516,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Schema Admins,CN=Users,DC=corp,DC=com",
+      "sam": "Schema Admins",
+      "cn": "Schema Admins",
+      "description": "架构的指定系统管理员",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-518",
+      "rid": 518,
+      "groupType": {
+        "scope": "UNIVERSAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=Administrator,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "privileged": "Schema Admins"
+    },
+    {
+      "dn": "CN=Enterprise Admins,CN=Users,DC=corp,DC=com",
+      "sam": "Enterprise Admins",
+      "cn": "Enterprise Admins",
+      "description": "企业的指定系统管理员",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-519",
+      "rid": 519,
+      "groupType": {
+        "scope": "UNIVERSAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=Administrator,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com",
+        "CN=Administrators,CN=Builtin,DC=corp,DC=com"
+      ],
+      "privileged": "Enterprise Admins"
+    },
+    {
+      "dn": "CN=Cert Publishers,CN=Users,DC=corp,DC=com",
+      "sam": "Cert Publishers",
+      "cn": "Cert Publishers",
+      "description": "此组的成员被允许发布证书到目录",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-517",
+      "rid": 517,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=DC01,OU=Domain Controllers,DC=corp,DC=com"
+      ],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Domain Admins,CN=Users,DC=corp,DC=com",
+      "sam": "Domain Admins",
+      "cn": "Domain Admins",
+      "description": "指定的域管理员",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "rid": 512,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=Administrator,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com",
+        "CN=Administrators,CN=Builtin,DC=corp,DC=com"
+      ],
+      "privileged": "Domain Admins"
+    },
+    {
+      "dn": "CN=Domain Users,CN=Users,DC=corp,DC=com",
+      "sam": "Domain Users",
+      "cn": "Domain Users",
+      "description": "所有域用户",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+      "rid": 513,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [
+        "CN=Users,CN=Builtin,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Domain Guests,CN=Users,DC=corp,DC=com",
+      "sam": "Domain Guests",
+      "cn": "Domain Guests",
+      "description": "域的所有来宾",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-514",
+      "rid": 514,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [
+        "CN=Guests,CN=Builtin,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Group Policy Creator Owners,CN=Users,DC=corp,DC=com",
+      "sam": "Group Policy Creator Owners",
+      "cn": "Group Policy Creator Owners",
+      "description": "这个组中的成员可以修改域的组策略",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-520",
+      "rid": 520,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=Administrator,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=RAS and IAS Servers,CN=Users,DC=corp,DC=com",
+      "sam": "RAS and IAS Servers",
+      "cn": "RAS and IAS Servers",
+      "description": "这个组中的服务器可以访问用户的远程访问属性",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-553",
+      "rid": 553,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Server Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Server Operators",
+      "cn": "Server Operators",
+      "description": "成员可以管理域服务器",
+      "sid": "S-1-5-32-549",
+      "rid": 549,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Server Operators"
+    },
+    {
+      "dn": "CN=Account Operators,CN=Builtin,DC=corp,DC=com",
+      "sam": "Account Operators",
+      "cn": "Account Operators",
+      "description": "成员可以管理域用户和组帐户",
+      "sid": "S-1-5-32-548",
+      "rid": 548,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Account Operators"
+    },
+    {
+      "dn": "CN=Pre-Windows 2000 Compatible Access,CN=Builtin,DC=corp,DC=com",
+      "sam": "Pre-Windows 2000 Compatible Access",
+      "cn": "Pre-Windows 2000 Compatible Access",
+      "description": "允许访问在域中所有用户和组的读取访问反向兼容组。",
+      "sid": "S-1-5-32-554",
+      "rid": 554,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 2,
+      "members": [
+        "CN=DC01,OU=Domain Controllers,DC=corp,DC=com",
+        "CN=S-1-5-11,CN=ForeignSecurityPrincipals,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Incoming Forest Trust Builders,CN=Builtin,DC=corp,DC=com",
+      "sam": "Incoming Forest Trust Builders",
+      "cn": "Incoming Forest Trust Builders",
+      "description": "此组的成员可以创建到此林的传入、单向信任",
+      "sid": "S-1-5-32-557",
+      "rid": 557,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Windows Authorization Access Group,CN=Builtin,DC=corp,DC=com",
+      "sam": "Windows Authorization Access Group",
+      "cn": "Windows Authorization Access Group",
+      "description": "此组的成员可以访问 User 对象上经过计算的 tokenGroupsGlobalAndUniversal 属性",
+      "sid": "S-1-5-32-560",
+      "rid": 560,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 1,
+      "members": [
+        "CN=S-1-5-9,CN=ForeignSecurityPrincipals,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Terminal Server License Servers,CN=Builtin,DC=corp,DC=com",
+      "sam": "Terminal Server License Servers",
+      "cn": "Terminal Server License Servers",
+      "description": "此组的成员可以使用有关许可证颁发的信息更新 Active Directory 中的用户帐户，以进行跟踪和报告 TS 每用户 CAL 使用情况",
+      "sid": "S-1-5-32-561",
+      "rid": 561,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Allowed RODC Password Replication Group,CN=Users,DC=corp,DC=com",
+      "sam": "Allowed RODC Password Replication Group",
+      "cn": "Allowed RODC Password Replication Group",
+      "description": "允许将此组中成员的密码复制到域中的所有只读域控制器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-571",
+      "rid": 571,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com",
+      "sam": "Denied RODC Password Replication Group",
+      "cn": "Denied RODC Password Replication Group",
+      "description": "不允许将此组中成员的密码复制到域中的所有只读域控制器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-572",
+      "rid": 572,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 8,
+      "members": [
+        "CN=Read-only Domain Controllers,CN=Users,DC=corp,DC=com",
+        "CN=Group Policy Creator Owners,CN=Users,DC=corp,DC=com",
+        "CN=Domain Admins,CN=Users,DC=corp,DC=com",
+        "CN=Cert Publishers,CN=Users,DC=corp,DC=com",
+        "CN=Enterprise Admins,CN=Users,DC=corp,DC=com",
+        "CN=Schema Admins,CN=Users,DC=corp,DC=com",
+        "CN=Domain Controllers,CN=Users,DC=corp,DC=com",
+        "CN=krbtgt,CN=Users,DC=corp,DC=com"
+      ],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Read-only Domain Controllers,CN=Users,DC=corp,DC=com",
+      "sam": "Read-only Domain Controllers",
+      "cn": "Read-only Domain Controllers",
+      "description": "此组中的成员是域中只读域控制器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-521",
+      "rid": 521,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [
+        "CN=Denied RODC Password Replication Group,CN=Users,DC=corp,DC=com"
+      ],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Enterprise Read-only Domain Controllers,CN=Users,DC=corp,DC=com",
+      "sam": "Enterprise Read-only Domain Controllers",
+      "cn": "Enterprise Read-only Domain Controllers",
+      "description": "该组的成员是企业中的只读域控制器",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-498",
+      "rid": 498,
+      "groupType": {
+        "scope": "UNIVERSAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Cloneable Domain Controllers,CN=Users,DC=corp,DC=com",
+      "sam": "Cloneable Domain Controllers",
+      "cn": "Cloneable Domain Controllers",
+      "description": "可以克隆此组中作为域控制器的成员。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-522",
+      "rid": 522,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Protected Users,CN=Users,DC=corp,DC=com",
+      "sam": "Protected Users",
+      "cn": "Protected Users",
+      "description": "此组的成员将受到针对身份验证安全威胁的额外保护。有关详细信息，请参阅 http://go.microsoft.com/fwlink/?LinkId=298939。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-525",
+      "rid": 525,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=Key Admins,CN=Users,DC=corp,DC=com",
+      "sam": "Key Admins",
+      "cn": "Key Admins",
+      "description": "此组的成员可以对域中的密钥对象执行管理操作。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-526",
+      "rid": 526,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Key Admins"
+    },
+    {
+      "dn": "CN=Enterprise Key Admins,CN=Users,DC=corp,DC=com",
+      "sam": "Enterprise Key Admins",
+      "cn": "Enterprise Key Admins",
+      "description": "此组的成员可以对林中的密钥对象执行管理操作。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-527",
+      "rid": 527,
+      "groupType": {
+        "scope": "UNIVERSAL",
+        "securityEnabled": true
+      },
+      "adminCount": 1,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": "Enterprise Key Admins"
+    },
+    {
+      "dn": "CN=DnsAdmins,CN=Users,DC=corp,DC=com",
+      "sam": "DnsAdmins",
+      "cn": "DnsAdmins",
+      "description": "DNS Administrators 组",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1102",
+      "rid": 1102,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:42:23+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=DnsUpdateProxy,CN=Users,DC=corp,DC=com",
+      "sam": "DnsUpdateProxy",
+      "cn": "DnsUpdateProxy",
+      "description": "允许替其他客户端(如 DHCP 服务器)执行动态更新的 DNS 客户端。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1103",
+      "rid": 1103,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-09 15:42:23+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=KLAdmins,CN=Users,DC=corp,DC=com",
+      "sam": "KLAdmins",
+      "cn": "KLAdmins",
+      "description": "Kaspersky Security Center 管理员",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+      "rid": 1105,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-10 09:36:13+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=KLOperators,CN=Users,DC=corp,DC=com",
+      "sam": "KLOperators",
+      "cn": "KLOperators",
+      "description": "Kaspersky Security Center 操作者",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1106",
+      "rid": 1106,
+      "groupType": {
+        "scope": "GLOBAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-10 09:36:13+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    },
+    {
+      "dn": "CN=KAVWSEE Administrators,CN=Users,DC=corp,DC=com",
+      "sam": "KAVWSEE Administrators",
+      "cn": "KAVWSEE Administrators",
+      "description": "此组中的用户可本地或远程管理 Kaspersky Security 11.0.1 for Windows Server 的所有组件和功能。",
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1107",
+      "rid": 1107,
+      "groupType": {
+        "scope": "DOMAIN_LOCAL",
+        "securityEnabled": true
+      },
+      "adminCount": null,
+      "whenCreated": "2026-03-10 09:36:54+00:00",
+      "memberCount": 0,
+      "members": [],
+      "memberOf": [],
+      "privileged": null
+    }
+  ],
+  "computers": [
+    {
+      "dn": "CN=DC01,OU=Domain Controllers,DC=corp,DC=com",
+      "cn": "DC01",
+      "dnsHostName": "DC01.corp.example.test",
+      "os": "Windows Server 2022 Standard",
+      "osVersion": "10.0 (20348)",
+      "osServicePack": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1001",
+      "userAccountControl": 532480,
+      "flags": [
+        "SERVER_TRUST_ACCOUNT",
+        "TRUSTED_FOR_DELEGATION"
+      ],
+      "isDomainController": true,
+      "enabled": true,
+      "lastLogonTimestamp": null,
+      "whenCreated": "2026-03-09 15:41:43+00:00",
+      "description": null,
+      "primaryGroupID": 516,
+      "servicePrincipalNames": [
+        "Dfsr-12F9A27C-BF97-4787-9364-D31B6C55EB04/DC01.corp.example.test",
+        "ldap/DC01.corp.example.test/ForestDnsZones.corp.example.test",
+        "ldap/DC01.corp.example.test/DomainDnsZones.corp.example.test",
+        "DNS/DC01.corp.example.test",
+        "GC/DC01.corp.example.test/corp.example.test",
+        "RestrictedKrbHost/DC01.corp.example.test",
+        "RestrictedKrbHost/DC01",
+        "RPC/0b40adea-c7d1-40d2-a03c-7296f96a8836._msdcs.corp.example.test",
+        "HOST/DC01/CORP",
+        "HOST/DC01.corp.example.test/CORP",
+        "HOST/DC01",
+        "HOST/DC01.corp.example.test",
+        "HOST/DC01.corp.example.test/corp.example.test",
+        "E3514235-4B06-11D1-AB04-00C04FC2DCD2/0b40adea-c7d1-40d2-a03c-7296f96a8836/corp.example.test",
+        "ldap/DC01/CORP",
+        "ldap/0b40adea-c7d1-40d2-a03c-7296f96a8836._msdcs.corp.example.test",
+        "ldap/DC01.corp.example.test/CORP",
+        "ldap/DC01",
+        "ldap/DC01.corp.example.test",
+        "ldap/DC01.corp.example.test/corp.example.test"
+      ],
+      "allowedToDelegateTo": [],
+      "rbcd": false
+    },
+    {
+      "dn": "CN=WS02,CN=Computers,DC=corp,DC=com",
+      "cn": "WS02",
+      "dnsHostName": "userWorkStation.corp.example.test",
+      "os": "Windows 10 企业版 LTSC",
+      "osVersion": "10.0 (19044)",
+      "osServicePack": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1109",
+      "userAccountControl": 4096,
+      "flags": [
+        "WORKSTATION_TRUST_ACCOUNT"
+      ],
+      "isDomainController": false,
+      "enabled": true,
+      "lastLogonTimestamp": null,
+      "whenCreated": "2026-06-29 07:47:10+00:00",
+      "description": null,
+      "primaryGroupID": 515,
+      "servicePrincipalNames": [
+        "RestrictedKrbHost/WS02",
+        "HOST/WS02",
+        "RestrictedKrbHost/userWorkStation.corp.example.test",
+        "HOST/userWorkStation.corp.example.test"
+      ],
+      "allowedToDelegateTo": [],
+      "rbcd": false
+    },
+    {
+      "dn": "CN=WS01,CN=Computers,DC=corp,DC=com",
+      "cn": "WS01",
+      "dnsHostName": "test01.corp.example.test",
+      "os": "Windows 10 企业版 LTSC",
+      "osVersion": "10.0 (19044)",
+      "osServicePack": null,
+      "sid": "S-1-5-21-1111111111-2222222222-3333333333-1110",
+      "userAccountControl": 4096,
+      "flags": [
+        "WORKSTATION_TRUST_ACCOUNT"
+      ],
+      "isDomainController": false,
+      "enabled": true,
+      "lastLogonTimestamp": null,
+      "whenCreated": "2026-07-06 07:18:05+00:00",
+      "description": null,
+      "primaryGroupID": 515,
+      "servicePrincipalNames": [
+        "RestrictedKrbHost/WS01",
+        "HOST/WS01",
+        "RestrictedKrbHost/test01.corp.example.test",
+        "HOST/test01.corp.example.test"
+      ],
+      "allowedToDelegateTo": [],
+      "rbcd": false
+    }
+  ],
+  "ous": [
+    {
+      "dn": "OU=Domain Controllers,DC=corp,DC=com",
+      "name": "Domain Controllers",
+      "description": "Default container for domain controllers",
+      "gPLink": "[LDAP://CN={6AC1786C-016F-11D2-945F-00C04fB984F9},CN=Policies,CN=System,DC=corp,DC=com;0]",
+      "whenCreated": "2026-03-09 15:41:05+00:00"
+    }
+  ],
+  "gpos": [
+    {
+      "dn": "CN={31B2F340-016D-11D2-945F-00C04FB984F9},CN=Policies,CN=System,DC=corp,DC=com",
+      "displayName": "Default Domain Policy",
+      "fileSysPath": "\\\\corp.example.test\\sysvol\\corp.example.test\\Policies\\{31B2F340-016D-11D2-945F-00C04FB984F9}",
+      "versionNumber": 3,
+      "flags": 0,
+      "whenCreated": "2026-03-09 15:41:05+00:00"
+    },
+    {
+      "dn": "CN={6AC1786C-016F-11D2-945F-00C04fB984F9},CN=Policies,CN=System,DC=corp,DC=com",
+      "displayName": "Default Domain Controllers Policy",
+      "fileSysPath": "\\\\corp.example.test\\sysvol\\corp.example.test\\Policies\\{6AC1786C-016F-11D2-945F-00C04fB984F9}",
+      "versionNumber": 5,
+      "flags": 0,
+      "whenCreated": "2026-03-09 15:41:05+00:00"
+    }
+  ],
+  "trusts": [],
+  "fineGrainedPasswordPolicies": [],
+  "adcs": {
+    "enrollmentServices": [
+      {
+        "dn": "CN=corp-DC01-CA,CN=Enrollment Services,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "corp-DC01-CA",
+        "dnsHostName": "DC01.corp.example.test",
+        "templates": [
+          "DirectoryEmailReplication",
+          "DomainControllerAuthentication",
+          "KerberosAuthentication",
+          "EFSRecovery",
+          "EFS",
+          "DomainController",
+          "WebServer",
+          "Machine",
+          "User",
+          "SubCA",
+          "Administrator"
+        ]
+      }
+    ],
+    "caObjects": [
+      {
+        "dn": "CN=corp-DC01-CA,CN=Certification Authorities,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "corp-DC01-CA",
+        "whenCreated": "2026-03-09 16:26:08+00:00"
+      },
+      {
+        "dn": "CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "NTAuthCertificates",
+        "whenCreated": "2026-03-09 16:26:08+00:00"
+      },
+      {
+        "dn": "CN=corp-DC01-CA,CN=AIA,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "corp-DC01-CA",
+        "whenCreated": "2026-03-09 16:26:08+00:00"
+      }
+    ],
+    "templates": [
+      {
+        "dn": "CN=User,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "User",
+        "displayName": "用户",
+        "eku": [
+          "1.3.6.1.4.1.311.10.3.4",
+          "1.3.6.1.5.5.7.3.4",
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": -1509949440,
+        "enrollFlag": 41
+      },
+      {
+        "dn": "CN=UserSignature,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "UserSignature",
+        "displayName": "仅用户签名",
+        "eku": [
+          "1.3.6.1.5.5.7.3.4",
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": -1509949440,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=SmartcardUser,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "SmartcardUser",
+        "displayName": "智能卡用户",
+        "eku": [
+          "1.3.6.1.5.5.7.3.4",
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.4.1.311.20.2.2"
+        ],
+        "nameFlag": -1509949440,
+        "enrollFlag": 9
+      },
+      {
+        "dn": "CN=ClientAuth,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "ClientAuth",
+        "displayName": "通过身份验证的会话",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=SmartcardLogon,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "SmartcardLogon",
+        "displayName": "智能卡登录",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.4.1.311.20.2.2"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=EFS,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "EFS",
+        "displayName": "基本 EFS",
+        "eku": [
+          "1.3.6.1.4.1.311.10.3.4"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 41
+      },
+      {
+        "dn": "CN=Administrator,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "Administrator",
+        "displayName": "管理员",
+        "eku": [
+          "1.3.6.1.4.1.311.10.3.1",
+          "1.3.6.1.4.1.311.10.3.4",
+          "1.3.6.1.5.5.7.3.4",
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": -1509949440,
+        "enrollFlag": 41
+      },
+      {
+        "dn": "CN=EFSRecovery,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "EFSRecovery",
+        "displayName": "EFS 恢复代理",
+        "eku": [
+          "1.3.6.1.4.1.311.10.3.4.1"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 33
+      },
+      {
+        "dn": "CN=CodeSigning,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CodeSigning",
+        "displayName": "代码签名",
+        "eku": [
+          "1.3.6.1.5.5.7.3.3"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=CTLSigning,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CTLSigning",
+        "displayName": "信任列表签名",
+        "eku": [
+          "1.3.6.1.4.1.311.10.3.1"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=EnrollmentAgent,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "EnrollmentAgent",
+        "displayName": "注册代理",
+        "eku": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=EnrollmentAgentOffline,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "EnrollmentAgentOffline",
+        "displayName": "Exchange 注册代理(脱机申请)",
+        "eku": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=MachineEnrollmentAgent,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "MachineEnrollmentAgent",
+        "displayName": "注册代理(计算机)",
+        "eku": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "nameFlag": 402653184,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=Machine,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "Machine",
+        "displayName": "计算机",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "nameFlag": 402653184,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=DomainController,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "DomainController",
+        "displayName": "域控制器",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "nameFlag": 419430400,
+        "enrollFlag": 41
+      },
+      {
+        "dn": "CN=WebServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "WebServer",
+        "displayName": "Web 服务器",
+        "eku": [
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=CA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CA",
+        "displayName": "根证书颁发机构",
+        "eku": [],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=SubCA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "SubCA",
+        "displayName": "从属证书颁发机构",
+        "eku": [],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=IPSECIntermediateOnline,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "IPSECIntermediateOnline",
+        "displayName": "IPSec",
+        "eku": [
+          "1.3.6.1.5.5.8.2.2"
+        ],
+        "nameFlag": 402653184,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=IPSECIntermediateOffline,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "IPSECIntermediateOffline",
+        "displayName": "IPSec (脱机申请)",
+        "eku": [
+          "1.3.6.1.5.5.8.2.2"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=OfflineRouter,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "OfflineRouter",
+        "displayName": "路由器(脱机申请)",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=CEPEncryption,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CEPEncryption",
+        "displayName": "CEP 加密",
+        "eku": [
+          "1.3.6.1.4.1.311.20.2.1"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=ExchangeUser,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "ExchangeUser",
+        "displayName": "Exchange 用户",
+        "eku": [
+          "1.3.6.1.5.5.7.3.4"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 1
+      },
+      {
+        "dn": "CN=ExchangeUserSignature,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "ExchangeUserSignature",
+        "displayName": "仅 Exchange 签名",
+        "eku": [
+          "1.3.6.1.5.5.7.3.4"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 0
+      },
+      {
+        "dn": "CN=CrossCA,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CrossCA",
+        "displayName": "交叉证书颁发机构",
+        "eku": [],
+        "nameFlag": 1,
+        "enrollFlag": 8
+      },
+      {
+        "dn": "CN=CAExchange,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "CAExchange",
+        "displayName": "证书颁发机构交换",
+        "eku": [
+          "1.3.6.1.4.1.311.21.5"
+        ],
+        "nameFlag": 1,
+        "enrollFlag": 1
+      },
+      {
+        "dn": "CN=KeyRecoveryAgent,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "KeyRecoveryAgent",
+        "displayName": "密钥恢复代理",
+        "eku": [
+          "1.3.6.1.4.1.311.21.6"
+        ],
+        "nameFlag": -2113929216,
+        "enrollFlag": 39
+      },
+      {
+        "dn": "CN=DomainControllerAuthentication,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "DomainControllerAuthentication",
+        "displayName": "域控制器身份验证",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.5.5.7.3.1",
+          "1.3.6.1.4.1.311.20.2.2"
+        ],
+        "nameFlag": 134217728,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=DirectoryEmailReplication,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "DirectoryEmailReplication",
+        "displayName": "目录电子邮件复制",
+        "eku": [
+          "1.3.6.1.4.1.311.21.19"
+        ],
+        "nameFlag": 150994944,
+        "enrollFlag": 41
+      },
+      {
+        "dn": "CN=Workstation,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "Workstation",
+        "displayName": "工作站身份验证",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2"
+        ],
+        "nameFlag": 134217728,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=RASAndIASServer,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "RASAndIASServer",
+        "displayName": "RAS 和 IAS 服务器",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.5.5.7.3.1"
+        ],
+        "nameFlag": 1207959552,
+        "enrollFlag": 32
+      },
+      {
+        "dn": "CN=OCSPResponseSigning,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "OCSPResponseSigning",
+        "displayName": "OCSP 响应签名",
+        "eku": [
+          "1.3.6.1.5.5.7.3.9"
+        ],
+        "nameFlag": 402653184,
+        "enrollFlag": 20480
+      },
+      {
+        "dn": "CN=KerberosAuthentication,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=com",
+        "name": "KerberosAuthentication",
+        "displayName": "Kerberos 身份验证",
+        "eku": [
+          "1.3.6.1.5.5.7.3.2",
+          "1.3.6.1.5.5.7.3.1",
+          "1.3.6.1.4.1.311.20.2.2",
+          "1.3.6.1.5.2.3.5"
+        ],
+        "nameFlag": 138412032,
+        "enrollFlag": 32
+      }
+    ]
+  },
+  "fsmo": {
+    "schemaMaster": "CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=com",
+    "domainNamingMaster": "CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=com",
+    "ridMaster": "CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=com",
+    "infrastructureMaster": "CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=com",
+    "pdcEmulator": "CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=corp,DC=com"
+  },
+  "statistics": {
+    "users": 6,
+    "usersEnabled": 4,
+    "usersDisabled": 2,
+    "usersWithSpn": 1,
+    "usersNoPreauth": 0,
+    "usersTrustedForDelegation": 0,
+    "usersUnconstrainedDelegation": 0,
+    "computersUnconstrainedDelegation": 0,
+    "groups": 51,
+    "computers": 3,
+    "domainControllers": 1,
+    "ous": 1,
+    "gpos": 2,
+    "trusts": 0,
+    "privilegedGroups": [
+      {
+        "name": "Administrators",
+        "members": 4
+      },
+      {
+        "name": "Print Operators",
+        "members": 0
+      },
+      {
+        "name": "Backup Operators",
+        "members": 0
+      },
+      {
+        "name": "Replicator",
+        "members": 0
+      },
+      {
+        "name": "Schema Admins",
+        "members": 1
+      },
+      {
+        "name": "Enterprise Admins",
+        "members": 1
+      },
+      {
+        "name": "Domain Admins",
+        "members": 1
+      },
+      {
+        "name": "Server Operators",
+        "members": 0
+      },
+      {
+        "name": "Account Operators",
+        "members": 0
+      },
+      {
+        "name": "Key Admins",
+        "members": 0
+      },
+      {
+        "name": "Enterprise Key Admins",
+        "members": 0
+      }
+    ],
+    "adcsTemplatesPublished": 11
+  },
+  "infrastructure": {
+    "domainController": {
+      "hostname": "DC01",
+      "fqdn": "DC01.corp.example.test",
+      "ip": "192.0.2.10",
+      "os": "Windows Server 2022 Standard (Build 20348)",
+      "site": "Default-First-Site-Name",
+      "services": [
+        {
+          "port": 53,
+          "proto": "tcp",
+          "service": "dns"
+        },
+        {
+          "port": 88,
+          "proto": "tcp",
+          "service": "kerberos"
+        },
+        {
+          "port": 135,
+          "proto": "tcp",
+          "service": "msrpc"
+        },
+        {
+          "port": 139,
+          "proto": "tcp",
+          "service": "netbios-ssn"
+        },
+        {
+          "port": 389,
+          "proto": "tcp",
+          "service": "ldap"
+        },
+        {
+          "port": 445,
+          "proto": "tcp",
+          "service": "smb"
+        },
+        {
+          "port": 464,
+          "proto": "tcp",
+          "service": "kpasswd"
+        },
+        {
+          "port": 636,
+          "proto": "tcp",
+          "service": "ldaps"
+        },
+        {
+          "port": 3268,
+          "proto": "tcp",
+          "service": "global-catalog-ldap"
+        },
+        {
+          "port": 3269,
+          "proto": "tcp",
+          "service": "global-catalog-ldaps"
+        },
+        {
+          "port": 5985,
+          "proto": "tcp",
+          "service": "winrm"
+        },
+        {
+          "port": 9389,
+          "proto": "tcp",
+          "service": "adws"
+        }
+      ],
+      "security": {
+        "smbSigningRequired": true,
+        "smbv1": false,
+        "nullSessionAllowed": true,
+        "ldapSigning": "enforced",
+        "ldapChannelBinding": "always"
+      }
+    },
+    "hosts": [
+      {
+        "hostname": "WS01",
+        "fqdn": "test01.corp.example.test",
+        "ip": "192.0.2.21",
+        "role": "workstation",
+        "domainJoined": true,
+        "openTcpPorts": [
+          135
+        ],
+        "reachableServices": "only 135/tcp; 445/389/88/5985/3389 filtered",
+        "source": "nmap + DC DNS forward lookup"
+      },
+      {
+        "hostname": "WS02",
+        "fqdn": "userworkstation.corp.example.test",
+        "ip": "192.0.2.22",
+        "role": "workstation",
+        "domainJoined": true,
+        "openTcpPorts": null,
+        "reachableServices": "not scanned (host was not part of the given target list)",
+        "source": "DC DNS forward lookup"
+      }
+    ],
+    "dns": {
+      "srv": [
+        {
+          "record": "_ldap._tcp.corp.example.test",
+          "target": "dc01.corp.example.test",
+          "port": 389,
+          "priority": 0,
+          "weight": 100
+        },
+        {
+          "record": "_kerberos._tcp.corp.example.test",
+          "target": "dc01.corp.example.test",
+          "port": 88,
+          "priority": 0,
+          "weight": 100
+        }
+      ],
+      "reverseZones": "reverse lookup 未配置（SERVFAIL）"
+    }
+  },
+  "pending": [],
+  "observations": [
+    {
+      "externalId": "lab-dc-192.0.2.10",
+      "assetId": "dc01",
+      "label": "域控 DC01",
+      "role": "domain_controller",
+      "address": "192.0.2.10",
+      "service": "LDAP",
+      "source": "ldap3 / nmap / nxc (corp.example.test lab)",
+      "provenance": "imported",
+      "observedAt": "2026-12-07T04:25:04.837231-05:00",
+      "attributes": {
+        "domain": "corp.example.test",
+        "objectType": "computer",
+        "operatingSystem": "Windows Server 2022 Standard",
+        "site": "Default-First-Site-Name",
+        "smbSigning": "required",
+        "ldapSigning": "enforced"
+      }
+    },
+    {
+      "externalId": "lab-ws-192.0.2.21",
+      "assetId": "test01",
+      "label": "WS01",
+      "role": "workstation",
+      "address": "192.0.2.21",
+      "service": "MSRPC",
+      "source": "ldap3 / nmap / nxc (corp.example.test lab)",
+      "provenance": "imported",
+      "observedAt": "2026-12-07T04:25:04.837231-05:00",
+      "attributes": {
+        "domain": "corp.example.test",
+        "objectType": "computer",
+        "operatingSystem": "Windows 10 Enterprise LTSC",
+        "domainJoined": true,
+        "openTcpPorts": "135"
+      }
+    },
+    {
+      "externalId": "lab-ws-192.0.2.22",
+      "assetId": "userworkstation",
+      "label": "WS02",
+      "role": "workstation",
+      "address": "192.0.2.22",
+      "service": "UNKNOWN",
+      "source": "ldap3 / nmap / nxc (corp.example.test lab)",
+      "provenance": "imported",
+      "observedAt": "2026-12-07T04:25:04.837231-05:00",
+      "attributes": {
+        "domain": "corp.example.test",
+        "objectType": "computer",
+        "operatingSystem": "Windows 10 Enterprise LTSC",
+        "domainJoined": true,
+        "scanned": false
+      }
+    }
+  ]
+}

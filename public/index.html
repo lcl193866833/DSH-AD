@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DSH · AD Agent Lab</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">D</span><div>DSH <b>AD LAB</b><small>模块化 Agent 开发实验室</small></div></div>
+  <div class="nav-label">工作台</div><a class="nav active" href="#overview">◈　编排控制台</a><a class="nav" href="#topology">⌘　实验环境拓扑</a><a class="nav" href="#evidence">▤　共享状态与证据</a>
+  <div class="nav-label spaced">能力模块</div><div id="module-list"></div>
+  <div class="sidebar-bottom"><span class="dot"></span> Kali · DSH Runtime<small>v0.1 · REPLAY DEMO</small></div>
+</aside>
+<main id="overview">
+  <header><div><span class="eyebrow">DEEPSEEK HARNESS / AD AGENT</span><h1>编排控制台 <span class="version">Demo 0.1</span></h1><p>从流量线索到评估计划，让每一次决策都有据可查。</p></div><span class="connection" id="connection">连接中</span></header>
+  <div class="notice"><strong>演示数据回放</strong><span>流程依据你的 Agent 框架图。地址为示例值；实际采集与渗透能力将在后续模块接入。</span></div>
+  <section class="controls panel"><div class="control-group"><label for="scenario">演示场景</label><select id="scenario"><option value="sparse">线索不足 → 主动补充 → 生成计划</option><option value="ready">线索齐备 → 直接生成计划</option><option value="no-progress">采集无进展 → 等待新证据</option></select></div><button id="start" class="primary">▶ 运行演示</button><button id="new">创建单步任务</button><div class="control-group history"><label for="history">任务历史</label><select id="history"><option>尚无任务</option></select></div></section>
+  <div id="error" role="alert" hidden></div>
+  <section class="metrics"><article><span>运行状态</span><strong id="run-status">等待开始</strong><small id="run-revision">创建一个演示任务</small></article><article><span>已识别资产</span><strong id="asset-count">0</strong><small>全局共享的环境对象</small></article><article><span>证据记录</span><strong id="evidence-count">0</strong><small id="evidence-origin">保留来源与采集时间</small></article><article><span>评估任务</span><strong id="task-count">0</strong><small>每个任务附带验收条件</small></article></section>
+  <div class="workspace"><section class="panel flow-panel"><div class="panel-heading"><div><h2>中央调度与模块执行</h2><p>被动监听 · 条件分支 · 状态同步</p></div><span id="stage-badge" class="pill">IDLE</span></div>
+  <svg class="flow" viewBox="0 0 820 430" role="img" aria-label="基于用户框架的 Agent 执行流程">
+    <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8"/></marker></defs>
+    <path class="connector" d="M590 55 H450 M320 88 V119 M320 200 V230 M424 160 H630 V238 M630 300 V348 M320 320 V348 M150 185 V375 H234"/>
+    <path class="connector" d="M630 238 V212 H484 V55 H450"/>
+    <rect class="group-box" x="206" y="220" width="300" height="110" rx="12"/>
+    <g data-module="passive"><rect x="550" y="25" width="190" height="62" rx="10"/><text x="645" y="51">被动信息收集</text><text class="sub" x="645" y="71">上层流量统计 / 回放</text></g>
+    <g data-module="orchestrator"><rect x="210" y="25" width="240" height="62" rx="10"/><text x="330" y="51">中央调度编排节点</text><text class="sub" x="330" y="71">Supervisor · 版本校验</text></g>
+    <g data-module="condition"><path class="diamond" d="M320 118 L429 160 L320 202 L211 160 Z"/><text x="320" y="155">满足初始条件？</text><text class="sub" x="320" y="175">信息完备性判断</text></g>
+    <text class="branch yes" x="333" y="216">Yes</text><text class="branch" x="490" y="148">No → 补充信息</text>
+    <g data-module="planning"><rect x="220" y="238" width="130" height="32" rx="6"/><text x="285" y="259">路径规划</text></g>
+    <g data-module="initial_access"><rect x="362" y="238" width="130" height="32" rx="6"/><text x="427" y="259">初始访问 · 待接入</text></g>
+    <g data-module="privilege"><rect x="220" y="283" width="130" height="32" rx="6"/><text x="285" y="304">权限提升 · 待接入</text></g>
+    <g data-module="lateral"><rect x="362" y="283" width="130" height="32" rx="6"/><text x="427" y="304">横向移动 · 待接入</text></g>
+    <g data-module="active"><rect x="548" y="240" width="190" height="62" rx="10"/><text x="643" y="266">主动信息收集</text><text class="sub" x="643" y="286">Collector Adapter</text></g>
+    <g data-module="report"><rect x="38" y="127" width="144" height="58" rx="10"/><text x="110" y="153">证据 / 报告</text><text class="sub" x="110" y="172">可追溯导出</text></g>
+    <g data-module="state"><rect x="234" y="350" width="505" height="56" rx="10"/><text x="486" y="374">全局共享状态</text><text class="sub" x="486" y="393">资产 · 证据 · 任务 · 决策轨迹 / SQLite</text></g>
+  </svg>
+  <div class="flow-actions"><button id="step" disabled>下一步</button><button id="pause" disabled>暂停</button><button id="resume" disabled>继续</button><button id="stop" disabled>停止</button><a id="download" class="button disabled">导出报告 ↓</a></div></section>
+  <section class="panel decision-panel"><div class="panel-heading"><div><h2>条件函数</h2><p>每个分支都展示判断依据</p></div><span id="gate-badge" class="pill">待评估</span></div><div id="checks" class="checks"><p class="empty">运行演示后，在这里查看前置条件。</p></div><div class="decision-note">当前条件用于判断是否可以生成评估计划。通过条件不代表存在可利用漏洞。</div><div class="selected-module" id="module-detail"><strong>模块可替换</strong><p>点击流程节点，查看模块职责和接入状态。</p></div></section></div>
+  <section class="panel"><div class="panel-heading"><div><h2>执行轨迹</h2><p id="run-id">尚未创建任务</p></div><span class="pill">持久化记录</span></div><div id="timeline" class="timeline"><p class="empty">从被动信息收集开始。</p></div></section>
+  <div class="tables" id="evidence"><section class="panel"><div class="panel-heading"><div><h2>共享资产</h2><p>角色沿用实验拓扑图</p></div></div><div class="table-scroll"><table><thead><tr><th>资产</th><th>示例 / 导入地址</th><th>服务</th><th>证据</th></tr></thead><tbody id="assets"><tr><td colspan="4" class="empty">暂无资产</td></tr></tbody></table></div></section><section class="panel"><div class="panel-heading"><div><h2>任务队列</h2><p>已规划与待接入状态分别呈现</p></div></div><div id="tasks" class="task-list"><p class="empty">暂无评估任务</p></div></section></div>
+  <section class="panel"><div class="panel-heading"><div><h2>证据记录</h2><p>来源、时间和演示标记随记录持久保存</p></div><span id="evidence-total" class="pill">0 条</span></div><div class="table-scroll"><table><thead><tr><th>证据 ID</th><th>资产 / 服务</th><th>来源</th><th>数据类型</th><th>观察时间</th></tr></thead><tbody id="evidence-rows"></tbody></table></div><details class="import-box"><summary>导入外部证据 JSON</summary><p>使用下方结构导入记录；assetId 必须属于当前任务的角色清单。imported 表示外部声明，仍需核验。</p><textarea id="import-data" aria-label="外部证据 JSON" spellcheck="false"></textarea><button id="import" disabled>导入到当前任务</button></details></section>
+  <section class="panel" id="topology"><div class="panel-heading"><div><h2>设计依据</h2><p>原始 drawio 文件已留存；预览根据文件中的节点、连线和坐标生成。</p></div></div><details open><summary>环境网络拓扑图</summary><img class="source-diagram" src="/topology.svg" alt="用户提供的环境网络拓扑图"></details><details><summary>Agent 框架图</summary><img class="source-diagram framework" src="/framework.svg" alt="用户提供的 Agent 框架图"></details><p class="source-note">拓扑包含 MGMT / DATA 双交换平面、NDR、沙箱、综合服务器（FOG / KSC）、AD 服务器与终端，以及 Attack、路由、防火墙、PA-820 和 Holy。原图未提供 IP、域名与网段。</p></section>
+  <footer>DSH AD Lab · 插件化构建 / 状态与模型上下文分离 / 每项结果保留来源</footer>
+</main></body></html>

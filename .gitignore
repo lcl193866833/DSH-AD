@@ -1,0 +1,7 @@
+# 真实环境采集数据不入库，仅保留脱敏样例
+*.log
+.local/
+fixtures/certipy-find.txt
+fixtures/domain-observations.json
+fixtures/lab-domain-info.json
+node_modules/
