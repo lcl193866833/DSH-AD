@@ -1,6 +1,13 @@
-# ad-pentest 组合层：插入面板服务行
-# 注意：id 不能与工具插件（ad-pentest）重名，否则后加载的行会覆盖前者
+# ad-pentest 组合层
+# 三行一起装进 profile：服务、工具、面板。
+# 用包内子路径引用，避免相对路径被解析到 profile/node_modules 下。
 - insert:
+    - id: ad-pentest-service
+      name: 'dsh-ad-pentest/service'
+
+    - id: ad-pentest-tools
+      name: 'dsh-ad-pentest/tools'
+
     - id: ad-pentest-panel
       name: 'dsh-ad-pentest'
       inject: [webServer, adPentest]

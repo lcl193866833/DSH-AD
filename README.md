@@ -114,33 +114,33 @@ node --test tests/*.test.ts
 
 默认 `dry_run=true`，只生成命令不执行；状态里的密码在计划与报告中自动遮蔽。
 
-## AD 渗透面板（可点击执行）
+## 面板（左侧栏入口）
+
+面板是 DSH 的一个插件包，装好后左侧栏出现「AD 渗透」图标，点进去是整页面板。
+它和对话里的 `ad_attack_*` 工具**共用同一个 `adPentest` 服务**，不是第二份状态。
 
 ```bash
 cd ~/Desktop/DSH-DEV/dsh-ad
-HOST=192.168.157.144 PORT=3120 bash scripts/start-pentest-panel.sh
-# 打开启动日志里的 http://<host>:3120/?token=...
+pnpm dsh plugin --profile web add ./panel     # 首次安装
+cd ../deepseek-harness && pnpm dsh web        # 普通启动即可
 ```
 
-面板是独立进程，不经过 DSH 对话，也不需要记提示词格式：
+不需要 `--patch`：`panel/cordis.patch.yml` 作为一个 bundle 层同时插入三行：
 
-| 区域 | 内容 |
+| 行 | 作用 |
 |---|---|
-| 顶部 | 阶段、revision、dry-run / LIVE 徽章、导出报告 |
-| 域画像 | 域、域控、用户/组/计算机、凭据/访问、事实条数、决策计数 |
-| 攻击计划 | 每步的角色、技术、目标、状态徽章、耗时、已遮蔽命令 |
-| 凭据与访问 | 已获得的凭据指纹与主机访问级别 |
-| 发现 | observed / derived / hypothesis 三个标签页 |
-| 执行日志 | 最近 40 条，倒序 |
-| 导入 | JSON 路径 + 账号口令 + 是否域管 + 导入按钮 |
+| `ad-pentest-service` | `dsh-ad-pentest/service` → 领域服务（store + executor） |
+| `ad-pentest-tools` | `dsh-ad-pentest/tools` → 六个 `ad_attack_*` 工具 |
+| `ad-pentest-panel` | `dsh-ad-pentest` → `/api/ad-pentest` 路由 + 左侧栏入口 |
 
-按钮：生成计划 / 执行下一步 / 执行到完成 / dry-run 开关。
+面板区域：域画像、攻击计划（状态徽章 / 耗时 / 已遮蔽命令）、执行按钮、
+dry-run 开关、发现（observed / derived / hypothesis 分页）、执行日志、报告导出、
+导入表单。
 
 设计要点：
 
-- 面板与 DSH 插件各自持有进程内状态，**不要同时操作同一任务**；
-- 状态文件 `.local/pentest-state.json` 权限 600，凭据只存 sha256 指纹，
-  并且落盘前对整个 JSON 再做一次已知口令替换，计划命令数组里的明文也会被打码；
-- 默认 dry-run；切到 LIVE 只是取消 dry-run 标志，不会自动执行，仍需点“执行下一步”；
-- token 只在启动日志里出现一次，页面用 HttpOnly + SameSite=Strict Cookie；
-- API：`/api/state`、`/api/report`、`/api/import`、`/api/plan`、`/api/step`、`/api/run`、`/api/dryrun`。
+- 路由、executor、store 都在 DSH 进程内，面板与对话共享同一 revision；
+- 认证复用宿主：未登录返回 401，页面走同源 Cookie，不需要额外 token；
+- 默认 dry-run；切到 LIVE 只改标志，仍需手动点「执行下一步」；
+- 口令只存在于进程内存，面板与报告展示为 `***`；
+- 报告：`GET /api/ad-pentest/report`（Markdown）。

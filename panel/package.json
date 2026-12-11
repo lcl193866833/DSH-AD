@@ -8,6 +8,8 @@
   "exports": {
     ".": "./lib/index.js",
     "./client": "./client.js",
+    "./service": "./lib/service.js",
+    "./tools": "./lib/tools.js",
     "./package.json": "./package.json"
   },
   "files": [
