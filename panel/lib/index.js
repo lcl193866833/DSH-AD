@@ -15,14 +15,15 @@ const PENTEST = new URL('../../src/pentest/', import.meta.url)
 let mods
 async function domain() {
   if (!mods) {
-    const [importer, executor, report, tools, planner] = await Promise.all([
+    const [importer, executor, report, tools, planner, loop] = await Promise.all([
       import(new URL('importer.ts', PENTEST).href),
       import(new URL('executor.ts', PENTEST).href),
       import(new URL('report.ts', PENTEST).href),
       import(new URL('tools.ts', PENTEST).href),
       import(new URL('planner.ts', PENTEST).href),
+      import(new URL('loop.ts', PENTEST).href),
     ])
-    mods = { ...importer, ...executor, ...report, ...tools, ...planner }
+    mods = { ...importer, ...executor, ...report, ...tools, ...planner, ...loop }
   }
   return mods
 }
@@ -44,11 +45,12 @@ async function readBody(req) {
 }
 
 export default class AdPentestPanel extends Service {
-  static inject = ['webServer', 'adPentest']
+  static inject = ['webServer', 'adPentest', 'llm']
 
   constructor(ctx) {
     super(ctx, 'adPentestPanel')
     this.pentest = ctx.adPentest
+    this.llm = ctx.llm
 
     ctx.effect(() => ctx.webServer.register({
       kind: 'prefix',
@@ -163,6 +165,16 @@ export default class AdPentestPanel extends Service {
         const { executor } = this.pentest.requireRun()
         const summary = executor.run(Number(data.budget ?? 5), { continueOnError: data.continueOnError === true })
         return sendJson(res, 200, { summary, state: await this.view(false) })
+      }
+
+      if (path === '/auto') {
+        const { store, executor } = this.pentest.requireRun()
+        const result = await d.runPentestLoop(store, executor, {
+          maxSteps: Number(data.maxSteps ?? 3),
+          llm: this.llm,
+          planner: { provider: data.provider, model: data.model },
+        })
+        return sendJson(res, 200, { result, state: await this.view(false) })
       }
 
       if (path === '/dryrun') {
