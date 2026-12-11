@@ -1,0 +1,6 @@
+# ad-pentest 组合层：插入面板服务行
+# 注意：id 不能与工具插件（ad-pentest）重名，否则后加载的行会覆盖前者
+- insert:
+    - id: ad-pentest-panel
+      name: 'dsh-ad-pentest'
+      inject: [webServer, adPentest]
