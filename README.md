@@ -144,3 +144,39 @@ dry-run 开关、发现（observed / derived / hypothesis 分页）、执行日�
 - 默认 dry-run；切到 LIVE 只改标志，仍需手动点「执行下一步」；
 - 口令只存在于进程内存，面板与报告展示为 `***`；
 - 报告：`GET /api/ad-pentest/report`（Markdown）。
+
+## 信息收集来源（三种）
+
+`ad_attack_import` 与 `POST /api/ad-pentest/import` 都支持 `source`：
+
+| source | 参数 | 说明 |
+|---|---|---|
+| `json` | `path` | 旧的实验室导出格式（`lab-domain-info.json`） |
+| `sharphound` | `path` | SharpHound 采集包，zip 或已解压目录；格式与 BloodHound 一致 |
+| `bloodhound` | `bhUrl` + `bhUser` + `bhPassword` | 直接调 BloodHound CE API 拉取画像 |
+
+SharpHound / BloodHound 的原始对象保存在 `state.bundle`，`GET /api/ad-pentest/state?detail=1` 可以看到，方便后续衔接图分析或原样回传。
+
+采集包解析在 `src/pentest/collectors/`：
+
+- `sharphound.ts`：读 zip（自动解压到临时目录）或目录，按 `users/groups/computers/domains/ous/gpos/containers/sessions/trusts` 分文件解析；
+- `bloodhound.ts`：`POST /api/v2/login` 拿 `session_token`，再按类型拉 `/api/v2/<kind>`，转成 SharpHound 的 `{ ObjectIdentifier, Properties }` 形状；
+- `normalize.ts`：统一归一化成 `DomainProfile`（时间戳兼容 Unix 秒 / 毫秒 / ISO）。
+
+## 运行环境探测
+
+启动时自动探测一次，结果在 `service.environment`：
+
+```
+[ad-pentest] env: 平台：kali 2026.1（Kali 2026.1）
+  可用工具（18/22）：nxc, nmap, masscan, ldapsearch, rpcclient, smbclient,
+  impacket-*, bloodhound-python, certipy, responder, hashcat, john, hydra, evil-winrm
+  缺失：ntlmrelayx, kerbrute, enum4linux-ng, adidnsdump
+```
+
+接口：
+
+- 工具：`ad_attack_env`（`refresh=true` 重新扫描）
+- HTTP：`GET /api/ad-pentest/env?refresh=1`
+
+每个工具带 `purpose`、`usage`（常用参数模板）、`path`、`version`。规划器与提示词据此判断“这条命令在这台机器上能不能跑”，缺失的工具会明确列出，而不是执行到一半 `ENOENT`。

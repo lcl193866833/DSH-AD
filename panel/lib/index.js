@@ -15,15 +15,16 @@ const PENTEST = new URL('../../src/pentest/', import.meta.url)
 let mods
 async function domain() {
   if (!mods) {
-    const [importer, executor, report, tools, planner, loop] = await Promise.all([
+    const [importer, executor, report, tools, planner, loop, environment] = await Promise.all([
       import(new URL('importer.ts', PENTEST).href),
       import(new URL('executor.ts', PENTEST).href),
       import(new URL('report.ts', PENTEST).href),
       import(new URL('tools.ts', PENTEST).href),
       import(new URL('planner.ts', PENTEST).href),
       import(new URL('loop.ts', PENTEST).href),
+      import(new URL('environment.ts', PENTEST).href),
     ])
-    mods = { ...importer, ...executor, ...report, ...tools, ...planner, ...loop }
+    mods = { ...importer, ...executor, ...report, ...tools, ...planner, ...loop, ...environment }
   }
   return mods
 }
@@ -117,6 +118,10 @@ export default class AdPentestPanel extends Service {
     try {
       if (req.method === 'GET') {
         if (path === '/health') return sendJson(res, 200, { ok: true })
+        if (path === '/env') {
+          const env = url.searchParams.get('refresh') === '1' ? this.pentest.refreshEnvironment() : this.pentest.environment
+          return sendJson(res, 200, env)
+        }
         if (path === '/state') return sendJson(res, 200, await this.view(url.searchParams.get('detail') === '1'))
         if (path === '/report') {
           const d = await domain()
@@ -132,9 +137,17 @@ export default class AdPentestPanel extends Service {
       const d = await domain()
 
       if (path === '/import') {
-        const file = String(data.path ?? '')
-        if (!file) throw Object.assign(new Error('缺少 path'), { code: 400 })
-        this.pentest.load(file, {
+        const kind = String(data.source ?? 'json')
+        let source
+        if (kind === 'bloodhound') {
+          if (!data.bhUrl) throw Object.assign(new Error('缺少 bhUrl'), { code: 400 })
+          source = { kind, baseUrl: String(data.bhUrl), username: String(data.bhUser ?? ''), password: String(data.bhPassword ?? '') }
+        } else {
+          const file = String(data.path ?? '')
+          if (!file) throw Object.assign(new Error('缺少 path'), { code: 400 })
+          source = { kind, path: file }
+        }
+        await this.pentest.loadFromSource(source, {
           dryRun: data.dryRun !== false,
           username: typeof data.username === 'string' ? data.username : undefined,
           secret: typeof data.password === 'string' ? data.password : undefined,
